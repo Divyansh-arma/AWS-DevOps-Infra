@@ -9,25 +9,27 @@ terraform {
 
 # Configure the AWS Provider
 provider "aws" {
-  region = var.region
-  access_key = "my-access-key"
-  secret_key = "my-secret-key"
+  region     = var.region
 }
 
 # VPC Module
 module "vpc" {
-  region = var.region
-  source = "./modules/vpc"
-  # vpc_id          = module.vpc.vpc_id
+  source          = "./Modules/VPC"
+  vpc_name        = var.vpc_name
+  region          = var.region
   Environment     = var.Environment
   vpc_cidr        = var.vpc_cidr
   public_subnets  = var.public_subnets
   private_subnets = var.private_subnets
-  common_tags     = var.common_tags
 }
 
-# S3 Module
-module "s3" {
-  source      = "./modules/S3"
-  bucket_name = var.bucket_name
+# EKS Module
+module "eks" {
+  source          = "./Modules/EKS"
+  eks_name        = var.eks_name
+  region          = var.region
+  Environment     = var.Environment
+  vpc_id          = module.vpc.vpc_id
+  public_subnets  = module.vpc.public_subnets
+  private_subnets = module.vpc.private_subnets
 }

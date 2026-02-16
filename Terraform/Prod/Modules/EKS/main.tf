@@ -2,14 +2,14 @@ module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "~> 21.0"
 
-  name               = "my-eks"
+  name               = var.eks_name
   kubernetes_version = "1.33"
 
   # Optional
   endpoint_public_access = true
 
-  vpc_id     = module.vpc.vpc_id
-  subnet_ids = module.vpc.private_subnets
+  vpc_id     = var.vpc_id
+  subnet_ids = var.private_subnets
 
 # EKS Managed Node Group(s)
   eks_managed_node_groups = {

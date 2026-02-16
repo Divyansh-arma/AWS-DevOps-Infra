@@ -1,9 +1,9 @@
 terraform {
   backend "s3" {
-    bucket         = var.bucket_name
+    bucket         = "karma-state-prod-2026"
     key            = "prod/terraform.tfstate"
-    region         = var.region
+    region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = var.dynamodb_table_name
+    dynamodb_table = "terraform-lock-table"
   }
 }

@@ -10,7 +10,7 @@ terraform {
 }
 
 provider "aws" {
-  region = var.region
+  region     = var.region
 }
 
 # S3 Bucket Module
